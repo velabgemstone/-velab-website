@@ -1,7 +1,7 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const SUPABASE_URL = https://stcocobrfjwkzuhthbce.supabase.co/rest/v1/
-const SUPABASE_KEY = sb_publishable_13McMb1NINQkuC_jFCMIWg_Xj8NzPi8
+const SUPABASE_URL = 'https://stcocobrfjwkzuhthbce.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_13McMb1NINQkuC_jFCMIWg_Xj8NzPi8';
 
 document.getElementById('form').addEventListener('submit', async (e) => {
     e.preventDefault();
