@@ -50,6 +50,57 @@ document.getElementById('form').addEventListener('submit', async (e) => {
         ].join(' | ');
 
         result.append(heading, details);
+        const printBtn = document.createElement('button');
+printBtn.textContent = 'Print Certificate Card';
+printBtn.style.cssText = 'display:block;margin:20px auto;padding:14px 25px;background:#17243a;color:white;border:1px solid #b99a5b;border-radius:6px;font-size:15px;cursor:pointer;';
+
+printBtn.onclick = () => {
+    const card = window.open('', '_blank');
+
+    card.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <title>VELAB Certificate</title>
+    <style>
+    @page { size: 85.6mm 54mm; margin: 0; }
+    body { margin:0; font-family:Arial,sans-serif; }
+    .card {
+        width:85.6mm;height:54mm;box-sizing:border-box;
+        padding:4mm;background:white;border:1px solid #b99a5b;
+        color:#17243a;position:relative;overflow:hidden;
+    }
+    h2 { text-align:center;margin:0 0 2mm;color:#17243a; }
+    .subtitle { text-align:center;font-size:8px;letter-spacing:2px; }
+    .number { text-align:center;margin:3mm 0;color:#a88745;font-weight:bold; }
+    .details { font-size:10px;line-height:1.9; }
+    .footer { position:absolute;bottom:3mm;left:4mm;font-size:8px; }
+    </style>
+    </head>
+    <body>
+    <div class="card">
+    <h2>VELAB</h2>
+    <div class="subtitle">GEMSTONE IDENTIFICATION</div>
+    <div class="number">${data.certificate_number || ''}</div>
+    <div class="details">
+    Gemstone: ${data.gemstone || ''}<br>
+    Weight: ${data.weight_carat || ''} Carat<br>
+    Shape & Cut: ${data.shape_cut || ''}<br>
+    Measurement: ${data.measurement || ''}<br>
+    Treatment: ${data.treatment || ''}<br>
+    Issue Date: ${data.issue_date || ''}
+    </div>
+    <div class="footer">VELAB • CERTIFICATE VERIFICATION</div>
+    </div>
+    </body>
+    </html>
+    `);
+
+    card.document.close();
+    card.print();
+};
+
+result.appendChild(printBtn);
 
     } catch (error) {
         result.textContent = 'Unable to verify right now.';
