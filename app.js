@@ -56,52 +56,94 @@ printBtn.style.cssText = 'display:block;margin:20px auto;padding:14px 25px;backg
 
 printBtn.onclick = () => {
     const card = window.open('', '_blank');
+    if (!card) {
+        alert('Please allow pop-ups to print the certificate.');
+        return;
+    }
+
+    const certUrl = 'https://velab-website.sameerqurashi3297.workers.dev/?cert=' + encodeURIComponent(data.certificate_number || '');
+
+    const safe = value => String(value || '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    })[c]);
 
     card.document.write(`
     <!DOCTYPE html>
     <html>
     <head>
-    <title>VELAB Certificate</title>
+    <title>VELAB Certificate Card</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>
     <style>
     @page { size: 85.6mm 54mm; margin: 0; }
-    body { margin:0; font-family:Arial,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,sans-serif; color:#17243a; }
     .card {
-        width:85.6mm;height:54mm;box-sizing:border-box;
-        padding:4mm;background:white;border:1px solid #b99a5b;
-        color:#17243a;position:relative;overflow:hidden;
+        width:85.6mm;height:54mm;padding:4mm;
+        position:relative;overflow:hidden;
+        border:1px solid #b99a5b;
+        background:#fff;
+        page-break-after:always;
     }
-    h2 { text-align:center;margin:0 0 2mm;color:#17243a; }
-    .subtitle { text-align:center;font-size:8px;letter-spacing:2px; }
-    .number { text-align:center;margin:3mm 0;color:#a88745;font-weight:bold; }
-    .details { font-size:10px;line-height:1.9; }
-    .footer { position:absolute;bottom:3mm;left:4mm;font-size:8px; }
+    .brand { text-align:center;font-size:25px;letter-spacing:5px;font-weight:bold; }
+    .sub { text-align:center;font-size:7px;letter-spacing:2px;margin-top:1mm; }
+    .line { border-top:1px solid #b99a5b;margin:2mm 0; }
+    .number { text-align:center;color:#a88745;font-size:11px;font-weight:bold;margin:2mm; }
+    .details { font-size:9px;line-height:1.8; }
+    .verified { position:absolute;right:4mm;bottom:4mm;border:1px solid #b99a5b;padding:2mm;font-size:8px;font-weight:bold; }
+    #qrcode { position:absolute;right:4mm;top:20mm;width:19mm;height:19mm; }
+    #qrcode img { width:19mm;height:19mm; }
+    .back { background:#fdfcf9;text-align:center;padding:5mm; }
+    .back h3 { margin:1mm 0 3mm;letter-spacing:2px; }
+    .back p { font-size:8px;line-height:1.5;text-align:left; }
+    .back .footer { position:absolute;bottom:4mm;left:4mm;right:4mm;text-align:center;font-size:8px; }
+    @media print { .card { page-break-after:always; } }
     </style>
     </head>
     <body>
     <div class="card">
-    <h2>VELAB</h2>
-    <div class="subtitle">GEMSTONE IDENTIFICATION</div>
-    <div class="number">${data.certificate_number || ''}</div>
-    <div class="details">
-    Gemstone: ${data.gemstone || ''}<br>
-    Weight: ${data.weight_carat || ''} Carat<br>
-    Shape & Cut: ${data.shape_cut || ''}<br>
-    Measurement: ${data.measurement || ''}<br>
-    Treatment: ${data.treatment || ''}<br>
-    Issue Date: ${data.issue_date || ''}
+        <div class="brand">VELAB</div>
+        <div class="sub">GEMSTONE IDENTIFICATION RECORD</div>
+        <div class="line"></div>
+        <div class="number">${safe(data.certificate_number)}</div>
+        <div class="details">
+            Gemstone: ${safe(data.gemstone)}<br>
+            Weight: ${safe(data.weight_carat)} Carat<br>
+            Shape & Cut: ${safe(data.shape_cut)}<br>
+            Measurement: ${safe(data.measurement)}<br>
+            Treatment: ${safe(data.treatment)}<br>
+            Issue Date: ${safe(data.issue_date)}
+        </div>
+        <div id="qrcode"></div>
+        <div class="verified">VERIFICATION QR</div>
     </div>
-    <div class="footer">VELAB • CERTIFICATE VERIFICATION</div>
+
+    <div class="card back">
+        <h3>VELAB</h3>
+        <div class="sub">TERMS & CONDITIONS</div>
+        <div class="line"></div>
+        <p>This certificate is issued by VELAB based on the gemstone examination conducted at the time of inspection. All details are recorded with due care and attention. Gemstone characteristics may vary depending on natural formation and available testing methods.</p>
+        <p>Scan the QR code on the front to verify this certificate online.</p>
+        <div class="footer">VELAB • GEMSTONE CERTIFICATE VERIFICATION</div>
     </div>
+
+    <script>
+    window.onload = function() {
+        new QRCode(document.getElementById('qrcode'), {
+            text: ${JSON.stringify(certUrl)},
+            width: 100,
+            height: 100
+        });
+        setTimeout(function(){ window.print(); }, 1200);
+    };
+    <\/script>
     </body>
     </html>
     `);
 
     card.document.close();
-    card.print();
 };
 
 result.appendChild(printBtn);
-
     } catch (error) {
         result.textContent = 'Unable to verify right now.';
     }
