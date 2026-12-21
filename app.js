@@ -106,3 +106,10 @@ result.appendChild(printBtn);
         result.textContent = 'Unable to verify right now.';
     }
 });
+const qrCert = new URLSearchParams(window.location.search).get('cert');
+
+if (qrCert) {
+    const certInput = document.getElementById('cert');
+    certInput.value = qrCert;
+    document.getElementById('form').requestSubmit();
+}
