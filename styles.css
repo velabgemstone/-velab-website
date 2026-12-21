@@ -1,2 +1,42 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 :root{--navy:#101f35;--gold:#b99a60;--ink:#263449;--muted:#738092;--paper:#f7f6f2;--line:#e5e2d9}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}header{min-height:82px;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--navy);letter-spacing:3px}.brand span{border:1px solid var(--gold);color:var(--gold);font:26px 'Playfair Display';padding:5px 12px}.brand small,footer small{display:block;font-size:8px;letter-spacing:2px;color:var(--gold);margin-top:4px}nav{display:flex;gap:24px}nav a{font-size:12px;text-decoration:none;color:var(--ink)}label{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:bold}.hero{padding:110px 12%;min-height:540px;background:linear-gradient(100deg,#101f35,#25364b);color:white}.hero h1{font:600 clamp(48px,7vw,76px)/1.1 'Playfair Display';margin:25px 0}.hero h1 i{color:#d8c39b}.hero p{max-width:440px;color:#d0d7df;line-height:1.8}.btn{display:inline-block;background:var(--gold);border:0;padding:15px 22px;color:var(--navy);font-weight:bold;text-decoration:none;font-size:12px;cursor:pointer;margin-top:20px}.tagline{display:block;margin-top:45px;color:#c4ccd5;letter-spacing:2px}.verify{text-align:center;background:white;padding:80px 8%}.verify h2,#services h2,.split h2,.contact h2{font:500 clamp(32px,4vw,45px) 'Playfair Display';color:var(--navy);margin:18px 0}.verify p,.split p,.contact p{color:var(--muted);line-height:1.8;font-size:14px}.verify form{display:flex;gap:10px;max-width:620px;margin:30px auto}.verify input{flex:1;min-width:0;padding:15px;border:1px solid var(--line);font-size:14px}.verify form .btn{margin:0}.verify>small{font-size:10px;color:var(--muted)}#result{max-width:620px;margin:0 auto}#result p{background:var(--paper);padding:12px}.split{padding:80px 12%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}#services{padding:80px 12%}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}.cards article{background:white;padding:24px 18px;border:1px solid var(--line)}.cards b{color:var(--gold);font-size:11px}.cards h3{font:22px 'Playfair Display';color:var(--navy)}.cards p{font-size:12px;line-height:1.7;color:var(--muted)}.contact{background:#ecebe5;padding:70px 12%}footer{padding:28px 7%;background:var(--navy);color:white;display:flex;justify-content:space-between;font-size:11px}@media(max-width:700px){header{align-items:flex-start;flex-direction:column;gap:15px}nav{gap:16px;flex-wrap:wrap}.hero{padding:85px 7%}.verify,.split,#services,.contact{padding:60px 7%}.split{grid-template-columns:1fr;gap:10px}.cards{grid-template-columns:1fr 1fr}.verify form{flex-direction:column}.verify form .btn{width:100%}footer{flex-direction:column;gap:16px}}
+/* VELAB PREMIUM CERTIFICATE RESULT */
+
+#result {
+    margin: 35px auto;
+    max-width: 750px;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #d8c49a;
+    border-top: 5px solid #b99a5b;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+    color: #17243a;
+}
+
+#result h3 {
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 2px;
+    color: #17243a;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+#result p {
+    line-height: 2;
+    font-size: 15px;
+    color: #39465a;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    #result {
+        padding: 22px 16px;
+        margin: 20px 0;
+    }
+
+    #result h3 {
+        font-size: 20px;
+    }
+}
